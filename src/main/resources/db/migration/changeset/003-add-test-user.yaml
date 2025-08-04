@@ -1,0 +1,26 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-add-test-user
+      author: anastasia
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: anna
+              - column:
+                  name: password
+                  value: $2a$10$J4MgdtrL09J3AknGhzLSR.9bdiSabQ9GWsRr2NSNn/tIkqGApbpVy #annaanna
+              - column:
+                  name: email
+                  value: anna@mail.ru
+        - insert:
+            tableName: user_roles
+            columns:
+              - column:
+                  name: user_id
+                  valueComputed: "(SELECT id FROM users WHERE username = 'anna')"
+              - column:
+                  name: role_id
+                  valueComputed: "(SELECT id FROM roles WHERE name = 'ROLE_ADMIN')"

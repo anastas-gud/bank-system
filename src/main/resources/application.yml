@@ -1,0 +1,98 @@
+app:
+  jwtSecret: "jUTAD6cWiOdTTivU+XLPcMHJxAXMNaoINZcEEiXuMnwTWafpLCctM7MS+ASzBE2a"
+  jwtExpirationMs: 86400000    #24 часа
+
+server:
+  port: 8081
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: bank
+
+  liquibase:
+    change-log: classpath:/db/migration/db.changelog-master.yaml
+    enabled: true
+    default-schema: public
+
+  security:
+    filter:
+      disable: false
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bank
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 30000
+      max-lifetime: 120000
+      connection-timeout: 30000
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          lob:
+            non_contextual_creation: true
+
+#  # Настройки безопасности
+#  security:
+#    user:
+#      name: admin
+#      password: admin
+#      roles: ADMIN
+
+## Настройки JWT
+#jwt:
+#  secret-key: your-strong-secret-key-here-1234567890-ABCDEFGHIJKLMNOPQRSTUVWXYZ
+#  expiration: 86400000 # 24 часа в миллисекундах
+#  issuer: bank-card-management-system
+#  header: Authorization
+#  prefix: Bearer
+#
+## Настройки Swagger/OpenAPI
+#springdoc:
+#  swagger-ui:
+#    path: /swagger-ui.html
+#    tags-sorter: alpha
+#    operations-sorter: alpha
+#    enabled: true
+#    display-request-duration: true
+#    persist-authorization: true
+#  api-docs:
+#    path: /v3/api-docs
+#    enabled: true
+#  default-produces-media-type: application/json
+#  default-consumes-media-type: application/json
+#  show-actuator: true
+
+# Настройки логирования
+logging:
+  level:
+    root: INFO
+    org:
+      springframework:
+        security: DEBUG
+        web: INFO
+      hibernate: INFO
+      liquibase: INFO
+    com:
+      example:
+        bankcardmanagement: DEBUG
+
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: health,info,metrics
