@@ -1,0 +1,1122 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Bank Card Management API",
+    "description": "API для системы управления банковскими картами",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8081/api",
+      "description": "Generated server url"
+    }
+  ],
+  "security": [
+    {
+      "JWT": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Управление транзакциями",
+      "description": "API для работы с транзакциями между картами"
+    },
+    {
+      "name": "Управление картами пользователя",
+      "description": "API для работы с картами текущего пользователя"
+    },
+    {
+      "name": "Аутентификация",
+      "description": "API для регистрации и входа в систему"
+    },
+    {
+      "name": "Управление картами",
+      "description": "API для администратора по управлению картами"
+    },
+    {
+      "name": "Управление пользователями",
+      "description": "API для администратора по управлению пользователями"
+    }
+  ],
+  "paths": {
+    "/users/{userId}/roles": {
+      "put": {
+        "tags": [
+          "Управление пользователями"
+        ],
+        "summary": "Обновить роли пользователя",
+        "description": "Обновляет набор ролей для указанного пользователя",
+        "operationId": "updateUserRoles",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "description": "ID пользователя",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "description": "Набор новых ролей пользователя",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "description": "Массив строк с названиями ролей",
+                "example": [
+                  "ROLE_USER",
+                  "ROLE_ADMIN"
+                ]
+              },
+              "examples": {
+                "Назначение роли USER": {
+                  "description": "Назначение роли USER",
+                  "value": [
+                    "ROLE_USER"
+                  ]
+                },
+                "Назначение ролей USER и ADMIN": {
+                  "description": "Назначение ролей USER и ADMIN",
+                  "value": [
+                    "ROLE_USER",
+                    "ROLE_ADMIN"
+                  ]
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Роли пользователя успешно обновлены",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDTO"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Требуется аутентификация"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ]
+      }
+    },
+    "/cards/{cardId}/block": {
+      "put": {
+        "tags": [
+          "Управление картами"
+        ],
+        "summary": "Заблокировать карту",
+        "description": "Блокирует указанную карту",
+        "operationId": "blockCard",
+        "parameters": [
+          {
+            "name": "cardId",
+            "in": "path",
+            "description": "ID карты",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 123
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Требуется аутентификация"
+          },
+          "200": {
+            "description": "Карта успешно заблокирована",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardDTO"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ]
+      }
+    },
+    "/cards/{cardId}/active": {
+      "put": {
+        "tags": [
+          "Управление картами"
+        ],
+        "summary": "Активировать карту",
+        "description": "Активирует указанную карту",
+        "operationId": "activeCard",
+        "parameters": [
+          {
+            "name": "cardId",
+            "in": "path",
+            "description": "ID карты",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 123
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Карта успешно активирована",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardDTO"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Требуется аутентификация"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ]
+      }
+    },
+    "/user/cards/{cardId}/request-block": {
+      "post": {
+        "tags": [
+          "Управление картами пользователя"
+        ],
+        "summary": "Запрос на блокировку карты",
+        "description": "Отправляет запрос на блокировку указанной карты",
+        "operationId": "requestBlockCard",
+        "parameters": [
+          {
+            "name": "cardId",
+            "in": "path",
+            "description": "ID карты",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 2
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Запрос на блокировку успешно отправлен",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardDTO"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Требуется аутентификация"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ]
+      }
+    },
+    "/transactions/transfer": {
+      "post": {
+        "tags": [
+          "Управление транзакциями"
+        ],
+        "summary": "Перевод между картами",
+        "description": "Выполняет перевод средств между картами текущего пользователя",
+        "operationId": "transferBetweenCards",
+        "requestBody": {
+          "description": "Данные для перевода между картами",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransactionDTO"
+              },
+              "examples": {
+                "Пример перевода": {
+                  "summary": "Стандартный перевод",
+                  "description": "Пример перевода",
+                  "value": {
+                    "sourceCardId": 1,
+                    "targetCardId": 3,
+                    "amount": 50.0
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Требуется аутентификация"
+          },
+          "200": {
+            "description": "Транзакция успешно выполнена",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionDTO"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверные параметры транзакции"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ]
+      }
+    },
+    "/cards": {
+      "get": {
+        "tags": [
+          "Управление картами"
+        ],
+        "summary": "Получить все карты",
+        "description": "Возвращает страницу со всеми картами с пагинацией",
+        "operationId": "getAllCards",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Номер страницы",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            },
+            "example": 0
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Количество элементов на странице",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            },
+            "example": 10
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Требуется аутентификация"
+          },
+          "200": {
+            "description": "Список карт успешно получен",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageCardDTO"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Управление картами"
+        ],
+        "summary": "Создать новую карту",
+        "description": "Создает новую карту с указанными параметрами",
+        "operationId": "createCard",
+        "requestBody": {
+          "description": "Данные для создания новой карты",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CardCreateDTO"
+              },
+              "examples": {
+                "Стандартная карта": {
+                  "summary": "Пример создания карты с начальным балансом",
+                  "description": "Стандартная карта",
+                  "value": {
+                    "ownerId": 1,
+                    "expirationDate": "2027-12-31",
+                    "initialBalance": 1000.0
+                  }
+                },
+                "Карта с нулевым балансом": {
+                  "summary": "Пример создания карты без начального баланса",
+                  "description": "Карта с нулевым балансом",
+                  "value": {
+                    "ownerId": 2,
+                    "expirationDate": "2029-06-30",
+                    "initialBalance": 0.0
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Карта успешно создана",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardDTO"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Требуется аутентификация"
+          },
+          "400": {
+            "description": "Неверные параметры карты"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ]
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "tags": [
+          "Аутентификация"
+        ],
+        "summary": "Регистрация пользователя",
+        "description": "Создает нового пользователя в системе",
+        "operationId": "registerUser",
+        "requestBody": {
+          "description": "Данные для регистрации нового пользователя",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              },
+              "examples": {
+                "Регистрация обычного пользователя": {
+                  "summary": "Стандартная регистрация",
+                  "description": "Регистрация обычного пользователя",
+                  "value": {
+                    "username": "new_user",
+                    "password": "SecurePass123!",
+                    "email": "new.user@example.com"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Пользователь успешно зарегистрирован",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверные данные для регистрации"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "Аутентификация"
+        ],
+        "summary": "Аутентификация пользователя",
+        "description": "Выполняет вход пользователя и возвращает JWT токен",
+        "operationId": "authenticateUser",
+        "requestBody": {
+          "description": "Данные для входа в систему",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthRequest"
+              },
+              "examples": {
+                "Аутентификация обычного пользователя": {
+                  "summary": "Стандартный вход",
+                  "description": "Аутентификация обычного пользователя",
+                  "value": {
+                    "username": "user123",
+                    "password": "password123"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Неверные учетные данные"
+          },
+          "200": {
+            "description": "Успешная аутентификация",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users": {
+      "get": {
+        "tags": [
+          "Управление пользователями"
+        ],
+        "summary": "Получить всех пользователей",
+        "description": "Возвращает страницу с пользователями с пагинацией",
+        "operationId": "getAllUsers",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Номер страницы (начиная с 0)",
+            "required": false,
+            "schema": {
+              "minimum": 0,
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            },
+            "example": 0
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Количество элементов на странице (1-100)",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            },
+            "example": 10
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Требуется аутентификация"
+          },
+          "200": {
+            "description": "Список пользователей успешно получен",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageUserDTO"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ]
+      }
+    },
+    "/user/cards": {
+      "get": {
+        "tags": [
+          "Управление картами пользователя"
+        ],
+        "summary": "Получить карты пользователя",
+        "description": "Возвращает страницу с картами текущего пользователя",
+        "operationId": "getUserCards",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Статус карты для фильтрации",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "ACTIVE"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Номер страницы",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            },
+            "example": 0
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Количество элементов на странице",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            },
+            "example": 10
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Требуется аутентификация"
+          },
+          "200": {
+            "description": "Список карт успешно получен",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageCardDTO"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ]
+      }
+    },
+    "/user/cards/{cardId}/balance": {
+      "get": {
+        "tags": [
+          "Управление картами пользователя"
+        ],
+        "summary": "Получить баланс карты",
+        "description": "Возвращает текущий баланс указанной карты",
+        "operationId": "getCardBalance",
+        "parameters": [
+          {
+            "name": "cardId",
+            "in": "path",
+            "description": "ID карты",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 2
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Требуется аутентификация"
+          },
+          "200": {
+            "description": "Баланс карты успешно получен",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ]
+      }
+    },
+    "/users/{userId}": {
+      "delete": {
+        "tags": [
+          "Управление пользователями"
+        ],
+        "summary": "Удалить пользователя",
+        "description": "Удаляет пользователя по указанному ID",
+        "operationId": "deleteUser",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "description": "ID пользователя",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Пользователь успешно удален"
+          },
+          "401": {
+            "description": "Требуется аутентификация"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ]
+      }
+    },
+    "/cards/{cardId}": {
+      "delete": {
+        "tags": [
+          "Управление картами"
+        ],
+        "summary": "Удалить карту",
+        "description": "Удаляет указанную карту",
+        "operationId": "deleteCard",
+        "parameters": [
+          {
+            "name": "cardId",
+            "in": "path",
+            "description": "ID карты",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 123
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Требуется аутентификация"
+          },
+          "204": {
+            "description": "Карта успешно удалена"
+          }
+        },
+        "security": [
+          {
+            "JWT": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UserDTO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Уникальный идентификатор пользователя",
+            "format": "int64",
+            "example": 1
+          },
+          "username": {
+            "type": "string",
+            "description": "Логин пользователя",
+            "example": "ivan_ivanov"
+          },
+          "email": {
+            "type": "string",
+            "description": "Электронная почта пользователя",
+            "example": "ivan@example.com"
+          },
+          "roles": {
+            "uniqueItems": true,
+            "type": "array",
+            "description": "Набор ролей пользователя",
+            "example": [
+              "ROLE_USER",
+              "ROLE_ADMIN"
+            ],
+            "items": {
+              "type": "string",
+              "description": "Набор ролей пользователя",
+              "example": "[\"ROLE_USER\",\"ROLE_ADMIN\"]"
+            }
+          }
+        },
+        "description": "DTO для представления данных пользователя"
+      },
+      "CardDTO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Уникальный идентификатор карты",
+            "format": "int64",
+            "example": 1
+          },
+          "maskedCardNumber": {
+            "type": "string",
+            "description": "Маскированный номер карты",
+            "example": "**** **** **** 1234"
+          },
+          "ownerId": {
+            "type": "integer",
+            "description": "ID владельца карты",
+            "format": "int64",
+            "example": 1
+          },
+          "expirationDate": {
+            "type": "string",
+            "description": "Дата окончания действия карты",
+            "format": "date",
+            "example": "2028-12-31"
+          },
+          "status": {
+            "type": "string",
+            "description": "Статус карты",
+            "example": "ACTIVE",
+            "enum": [
+              "ACTIVE",
+              "BLOCKED",
+              "EXPIRED"
+            ]
+          },
+          "balance": {
+            "type": "number",
+            "description": "Текущий баланс на карте",
+            "example": 1000.0
+          }
+        },
+        "description": "DTO для представления данных карты"
+      },
+      "TransactionDTO": {
+        "required": [
+          "amount",
+          "sourceCardId",
+          "targetCardId"
+        ],
+        "type": "object",
+        "properties": {
+          "sourceCardId": {
+            "type": "integer",
+            "description": "ID карты отправителя",
+            "format": "int64",
+            "example": 1
+          },
+          "targetCardId": {
+            "type": "integer",
+            "description": "ID карты получателя",
+            "format": "int64",
+            "example": 2
+          },
+          "amount": {
+            "minimum": 0.01,
+            "exclusiveMinimum": false,
+            "type": "number",
+            "description": "Сумма перевода",
+            "example": 100.0
+          }
+        },
+        "description": "DTO для проведения транзакции"
+      },
+      "CardCreateDTO": {
+        "required": [
+          "expirationDate",
+          "initialBalance",
+          "ownerId"
+        ],
+        "type": "object",
+        "properties": {
+          "ownerId": {
+            "type": "integer",
+            "description": "ID владельца карты",
+            "format": "int64",
+            "example": 1
+          },
+          "expirationDate": {
+            "type": "string",
+            "description": "Дата окончания действия карты (YYYY-MM-DD)",
+            "format": "date",
+            "example": "2028-12-31"
+          },
+          "initialBalance": {
+            "minimum": 0.0,
+            "exclusiveMinimum": false,
+            "type": "number",
+            "description": "Начальный баланс карты",
+            "example": 100.0
+          }
+        },
+        "description": "DTO для создания новой карты"
+      },
+      "RegisterRequest": {
+        "required": [
+          "email",
+          "password",
+          "username"
+        ],
+        "type": "object",
+        "properties": {
+          "username": {
+            "maxLength": 20,
+            "minLength": 3,
+            "type": "string",
+            "description": "Логин пользователя (3-20 символов)",
+            "example": "new_user"
+          },
+          "password": {
+            "maxLength": 40,
+            "minLength": 6,
+            "type": "string",
+            "description": "Пароль пользователя (6-40 символов)",
+            "example": "SecurePass123!"
+          },
+          "email": {
+            "maxLength": 50,
+            "minLength": 0,
+            "type": "string",
+            "description": "Электронная почта пользователя",
+            "format": "email",
+            "example": "user@example.com"
+          }
+        },
+        "description": "Запрос на регистрацию нового пользователя"
+      },
+      "AuthRequest": {
+        "required": [
+          "password",
+          "username"
+        ],
+        "type": "object",
+        "properties": {
+          "username": {
+            "maxLength": 20,
+            "minLength": 3,
+            "type": "string",
+            "description": "Логин пользователя",
+            "example": "user123"
+          },
+          "password": {
+            "maxLength": 40,
+            "minLength": 6,
+            "type": "string",
+            "description": "Пароль пользователя",
+            "example": "securePassword123"
+          }
+        },
+        "description": "Запрос на аутентификацию"
+      },
+      "AuthResponse": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "JWT токен доступа",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          },
+          "username": {
+            "type": "string",
+            "description": "Логин аутентифицированного пользователя",
+            "example": "user123"
+          },
+          "roles": {
+            "uniqueItems": true,
+            "type": "array",
+            "description": "Роли пользователя",
+            "example": [
+              "ROLE_USER"
+            ],
+            "items": {
+              "type": "string",
+              "description": "Роли пользователя",
+              "example": "[\"ROLE_USER\"]"
+            }
+          }
+        },
+        "description": "Ответ с данными аутентификации"
+      },
+      "PageUserDTO": {
+        "type": "object",
+        "properties": {
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalElements": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "numberOfElements": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserDTO"
+            }
+          },
+          "number": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sort": {
+            "$ref": "#/components/schemas/SortObject"
+          },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
+          "first": {
+            "type": "boolean"
+          },
+          "last": {
+            "type": "boolean"
+          },
+          "empty": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PageableObject": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "sort": {
+            "$ref": "#/components/schemas/SortObject"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "unpaged": {
+            "type": "boolean"
+          },
+          "paged": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SortObject": {
+        "type": "object",
+        "properties": {
+          "empty": {
+            "type": "boolean"
+          },
+          "unsorted": {
+            "type": "boolean"
+          },
+          "sorted": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PageCardDTO": {
+        "type": "object",
+        "properties": {
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalElements": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "numberOfElements": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CardDTO"
+            }
+          },
+          "number": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sort": {
+            "$ref": "#/components/schemas/SortObject"
+          },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
+          "first": {
+            "type": "boolean"
+          },
+          "last": {
+            "type": "boolean"
+          },
+          "empty": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "JWT": {
+        "type": "http",
+        "name": "JWT",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

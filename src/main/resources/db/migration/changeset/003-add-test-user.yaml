@@ -2,6 +2,7 @@ databaseChangeLog:
   - changeSet:
       id: 003-add-test-user
       author: anastasia
+      runOnChange: true
       changes:
         - insert:
             tableName: users
