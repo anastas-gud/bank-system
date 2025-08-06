@@ -31,7 +31,6 @@ public class Card {
 
     @Column(nullable = false, name = "expiration_date")
     private LocalDate expirationDate;
-    //TODO автоматизировать истечение срока действия карты, переводить в соотв статус
 
     @Enumerated(EnumType.STRING)
     private CardStatus status;
