@@ -12,23 +12,23 @@ spring:
     name: bank
 
   liquibase:
-#    change-log: classpath:/db/migration/db.changelog-master.yaml
-#    enabled: true
-#    default-schema: public
+    change-log: classpath:/db/migration/db.changelog-master.yaml
+    enabled: true
+    default-schema: public
 
 #######    для IDE
-    enabled: true
-    change-log: classpath:/db/migration/db.changelog-master.yaml
-    url: jdbc:postgresql://localhost:5433/bank
-    user: postgres
-    password: postgres
+#    enabled: true
+#    change-log: classpath:/db/migration/db.changelog-master.yaml
+#    url: jdbc:postgresql://localhost:5433/bank
+#    user: postgres
+#    password: postgres
 
   security:
     filter:
       disable: false
 
   datasource:
-    url: jdbc:postgresql://localhost:5433/bank    # для IDE 5433
+    url: jdbc:postgresql://localhost:5432/bank    # для IDE 5433
     username: postgres
     password: postgres
     driver-class-name: org.postgresql.Driver
